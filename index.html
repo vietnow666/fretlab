@@ -248,7 +248,7 @@ const INTN_EN=['unison/octave','minor 2nd','major 2nd','minor 3rd','major 3rd','
 let LANG='pt';
 const t=(k,v)=>{let x=(L10[LANG]&&L10[LANG][k])??L10.pt[k]??k;if(v)for(const q in v)x=x.replace('{'+q+'}',v[q]);return x};
 const tx=k=>LANG==='en'&&EN[k]?EN[k]:k;
-const tTun=k=>LANG!=='en'?k:(EN[k]||k.replace(/ padrão/g,' standard').replace('(DADGAD −1 tom)','(DADGAD −1 step)').replace('(Drop C, 2ª −½)','(Drop C, 2nd −½)').replace('não confirmada','unconfirmed').replace('(5ª aguda)','(high 5th)'));
+const tTun=k=>LANG!=='en'?k:(EN[k]||k.replace(/ padrão/g,' standard').replace('(DADGAD −1 tom)','(DADGAD −1 step)').replace('(Drop C, 2ª −½)','(Drop C, 2nd −½)').replace('não confirmada','unconfirmed').replace('(5ª aguda)','(high 5th)').replace('com C agudo','with high C'));
 const ord=n=>LANG==='en'?String(n):n+'ª';
 const N=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const INS={g6:'Guitarra 6 cordas',g7:'Guitarra 7 cordas',b4:'Baixo 4 cordas',b5:'Baixo 5 cordas'};
@@ -281,7 +281,7 @@ const TUN=[
  ['Open E (E B E G# B E)',[4,11,4,8,11,4],'Abertas e DADGAD','g6'],
  ['Open C (C G C G C E)',[0,7,0,7,0,4],'Abertas e DADGAD','g6'],
  ['C G C F G# D (Drop C, 2ª −½)',[0,7,0,5,8,2],'Converge','g6'],
- ['C G C F G# C ("Wacky tuning", não confirmada)',[0,7,0,5,8,0],'Converge','g6'],
+ ['C G C F G# C ("Wacky tuning")',[0,7,0,5,8,0],'Converge','g6'],
  ['C F# C F# C F# ("Open Slayer")',[0,6,0,6,0,6],'Converge','g6'],
  ['Personalizada',null,'Outras','g6'],
  ['B padrão (B E A D G B E)',[11,4,9,2,7,11,4],'Padrão','g7'],
@@ -290,6 +290,13 @@ const TUN=[
  ['Drop A (A E A D G B E)',[9,4,9,2,7,11,4],'Drop','g7'],
  ['Drop G# (G# D# G# C# F# A# D#)',[8,3,8,1,6,10,3],'Drop','g7'],
  ['Drop G (G D G C F A D)',[7,2,7,0,5,9,2],'Drop','g7'],
+ ['C padrão (C F A# D# G# C F)',[0,5,10,3,8,0,5],'Padrão','g7'],
+ ['G# padrão (G# C# F# B E G# C#)',[8,1,6,11,4,8,1],'Padrão','g7'],
+ ['G padrão (G C F A# D# G C)',[7,0,5,10,3,7,0],'Padrão','g7'],
+ ['Drop A# (A# F A# D# G# C F)',[10,5,10,3,8,0,5],'Drop','g7'],
+ ['Drop F# (F# C# F# B E G# C#)',[6,1,6,11,4,8,1],'Drop','g7'],
+ ['Drop F (F C F A# D# G C)',[5,0,5,10,3,7,0],'Drop','g7'],
+ ['Drop E (E B E A D F# B)',[4,11,4,9,2,6,11],'Drop','g7',28],
  ['Personalizada',null,'Outras','g7'],
  ['E padrão (E A D G)',[4,9,2,7],'Padrão','b4'],
  ['Eb padrão (D# G# C# F#)',[3,8,1,6],'Padrão','b4'],
@@ -307,6 +314,12 @@ const TUN=[
  ['E A D G C (5ª aguda)',[4,9,2,7,0],'Padrão','b5',28],
  ['Drop A (A E A D G)',[9,4,9,2,7],'Drop','b5'],
  ['Drop G (G D G C F)',[7,2,7,0,5],'Drop','b5'],
+ ['G# padrão (G# C# F# B E)',[8,1,6,11,4],'Padrão','b5'],
+ ['G padrão (G C F A# D#)',[7,0,5,10,3],'Padrão','b5'],
+ ['F# padrão (F# B E A D)',[6,11,4,9,2],'Padrão','b5'],
+ ['Drop F# (F# C# F# B E)',[6,1,6,11,4],'Drop','b5'],
+ ['Drop F (F C F A# D#)',[5,0,5,10,3],'Drop','b5'],
+ ['Drop D com C agudo (D A D G C)',[2,9,2,7,0],'Drop','b5',26],
  ['Personalizada',null,'Outras','b5']];
 const PAL=['#6c8cff','#22a39a','#c062d3','#d4901a','#4f9a43','#d65a7a'];
 const SC={'Pentatônica menor':'1 b3 4 5 b7','Blues menor':'1 b3 4 b5 5 b7','Pentatônica maior':'1 2 3 5 6','Maior (jônio)':'1 2 3 4 5 6 7','Menor natural (eólio)':'1 2 b3 4 5 b6 b7','Dórico':'1 2 b3 4 5 6 b7','Frígio':'1 b2 b3 4 5 b6 b7','Lídio':'1 2 3 #4 5 6 7','Mixolídio':'1 2 3 4 5 6 b7','Lócrio':'1 b2 b3 4 b5 b6 b7','Menor harmônica':'1 2 b3 4 5 b6 7','Frígio dominante':'1 b2 3 4 5 b6 b7','Menor melódica':'1 2 b3 4 5 6 7','Húngara menor':'1 2 b3 #4 5 b6 7','Tons inteiros':'1 2 3 #4 #5 b7','Diminuta tom-semitom':'1 2 b3 4 b5 b6 6 7','Cromática':'1 b2 2 b3 3 4 b5 5 b6 6 b7 7'};
@@ -348,11 +361,14 @@ const TPL=[['5',[0,7]],['',[0,4,7]],['m',[0,3,7]],['sus4',[0,5,7]],['sus2',[0,2,
 const CHK={'5':'5 (power chord)','':'Maior','m':'Menor','sus2':'sus2','sus4':'sus4','dim':'Diminuto','aug':'Aumentado','6':'6','m6':'m6','7':'7','maj7':'maj7','m7':'m7','m(maj7)':'m(maj7)','m7b5':'m7b5','dim7':'dim7','add9':'add9','madd9':'madd9','9':'9','maj9':'maj9','m9':'m9','m11':'m11','6/9':'6/9','maj7#11':'maj7#11','7#9':'7#9','7b9':'7b9'};
 const INTN=['uníssono/oitava','2ª menor','2ª maior','3ª menor','3ª maior','4ª justa','trítono','5ª justa','6ª menor','6ª maior','7ª menor','7ª maior'];
 const $=id=>document.getElementById(id);
-let st={ins:'g6',t:0,root:11,mode:'scale',sc:'Pentatônica menor',ch:'m9',lab:'note',fr:15,cust:{g6:[11,9,2,7,11,4],g7:[11,4,9,2,7,11,4],b4:[4,9,2,7],b5:[11,4,9,2,7]},vs:[],vm:'one',cv:'shape',pos:0,col:false,lefty:false,from:0,to:24};
+/* afinação inicial de cada instrumento: a primeira do grupo "Padrão" (E padrão na guitarra 6) */
+const defT=ins=>{const i=TUN.findIndex(u=>u[3]===ins&&u[2]==='Padrão');return i>=0?i:TUN.findIndex(u=>u[3]===ins)};
+const GORD=['Padrão','Padrão + bordão grave (7 cordas sem a 6ª)','Drop','Abertas e DADGAD','Converge','Outras'];
+let st={ins:'g6',t:defT('g6'),root:4,mode:'scale',sc:'Pentatônica menor',ch:'m9',lab:'note',fr:15,cust:{g6:[4,9,2,7,11,4],g7:[11,4,9,2,7,11,4],b4:[4,9,2,7],b5:[11,4,9,2,7]},vs:[],vm:'one',cv:'shape',pos:0,col:false,lefty:false,from:0,to:24};
 try{const s=JSON.parse(localStorage.getItem('braco3')||'null');if(s){st={...st,...s,vs:[]};
  if(s.tn==null&&typeof s.t==='number')st.t=s.t===0?0:s.t===1?2:s.t+3;/* migração: 3 afinações novas entraram no início da lista */
- else if(s.tn!=null){const i=TUN.findIndex(t=>t[3]===st.ins&&t[0]===s.tn);if(i>=0)st.t=i}}}catch(e){}
-if(!TUN[st.t]||TUN[st.t][3]!==st.ins)st.t=TUN.findIndex(t=>t[3]===st.ins);
+ else if(s.tn!=null){const i=TUN.findIndex(t=>t[3]===st.ins&&t[0]===s.tn);st.t=i>=0?i:defT(st.ins)}}}catch(e){}
+if(!TUN[st.t]||TUN[st.t][3]!==st.ins)st.t=defT(st.ins);
 const save=()=>{try{st.tn=TUN[st.t][0];localStorage.setItem('braco3',JSON.stringify(st))}catch(e){}};
 const tun=()=>TUN[st.t][1]||st.cust[st.ins];
 /* altura real (MIDI) de cada corda solta, para oitava e Hz */
@@ -361,7 +377,7 @@ function mids(){const T=tun(),r=REF[st.ins];let m=TUN[st.t][4];
  const a=[m];for(let i=1;i<T.length;i++){let k=a[i-1]+1;while(k%12!==T[i])k++;a.push(k)}return a}
 const opt=(arr,sel)=>arr.map((t,i)=>`<option value="${i}"${i===sel?' selected':''}>${t}</option>`).join('');
 const buildIns=()=>{$('ins').innerHTML=Object.entries(INS).map(([k,v])=>`<option value="${k}">${tx(v)}</option>`).join('')};buildIns();
-const buildTun=()=>{const gs=[...new Set(TUN.filter(t=>t[3]===st.ins).map(t=>t[2]))];$('tun').innerHTML=gs.map(g=>`<optgroup label="${tx(g)}">${TUN.map((u,i)=>u[3]===st.ins&&u[2]===g?`<option value="${i}">${tTun(u[0])}</option>`:'').join('')}</optgroup>`).join('')};
+const buildTun=()=>{const gs=[...new Set(TUN.filter(t=>t[3]===st.ins).map(t=>t[2]))].sort((a,b)=>GORD.indexOf(a)-GORD.indexOf(b));$('tun').innerHTML=gs.map(g=>`<optgroup label="${tx(g)}">${TUN.map((u,i)=>u[3]===st.ins&&u[2]===g?`<option value="${i}">${tTun(u[0])}</option>`:'').join('')}</optgroup>`).join('')};
 $('root').innerHTML=opt(N,st.root);
 const buildCustom=()=>{const c=st.cust[st.ins],n=c.length;$('custom').style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;$('custom').innerHTML=c.map((p,i)=>`<label>${ord(n-i)}<select data-i="${i}">${opt(N,p)}</select></label>`).join('')};
 function fillType(){const keys=Object.keys(st.mode==='scale'?SC:CH);const cur=st.mode==='scale'?st.sc:st.ch;$('typeLbl').firstChild.textContent=st.mode==='scale'?t('scaleL'):t('chordL');$('type').innerHTML=keys.map(k=>`<option value="${k}"${k===cur?' selected':''}>${tx(k)}</option>`).join('')}
@@ -522,7 +538,7 @@ function syncExtra(){$('col').checked=st.col;$('lefty').checked=st.lefty;$('from
 function render(){$('ins').value=st.ins;buildTun();$('tun').value=st.t;buildCustom();setSeg('vm',st.vm);$('custom').classList.toggle('on',!TUN[st.t][1]);$('tunTxt').textContent=t('current')+tun().map(p=>N[p]).join(' ');nav();fillType();$('typeLbl').style.display=st.mode==='id'?'none':'';$('root').disabled=st.mode==='id';setSeg('mode',st.mode);idUI();setSeg('lab',st.lab);setSeg('frs',st.fr);syncExtra();draw();info();save()}
 /* rola o braço até a casa f, respeitando o modo canhoto */
 function scrollToFret(f){const sc=document.querySelector('.board .scroll'),v=Math.max(0,72+(f-1.5)*58);sc.scrollLeft=st.lefty?Math.max(0,sc.scrollWidth-sc.clientWidth-v):v}
-$('ins').onchange=e=>{st.ins=e.target.value;st.t=TUN.findIndex(t=>t[3]===st.ins);st.vs=[];st.pos=0;render()};
+$('ins').onchange=e=>{st.ins=e.target.value;st.t=defT(st.ins);st.vs=[];st.pos=0;render()};
 $('tun').onchange=e=>{st.t=+e.target.value;st.vs=[];st.pos=0;render()};
 $('root').onchange=e=>{st.root=+e.target.value;st.pos=0;render()};
 $('type').onchange=e=>{if(st.mode==='scale')st.sc=e.target.value;else st.ch=e.target.value;st.pos=0;render()};
